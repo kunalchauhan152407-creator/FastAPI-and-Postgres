@@ -101,7 +101,15 @@ def get_db():
 # Part-8:  Create the FastAPI app
 from sqlalchemy.orm import Session
 from fastapi import FastAPI, Path , Depends ,Query 
+from fastapi.middleware.cors import CORSMiddleware
+
 app=FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Part-9:  GET one student
 ### Depends(get_db) means: before running this endpoint, run the get_db() function and give me what it returns.
